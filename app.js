@@ -51,8 +51,8 @@
   function home() {
     document.title = 'جميلة | إكسسوارات وحلي';
     view.innerHTML =
-      '<section class="hero" style="background-image:url(p3.jpg)"><div class="hero-in"><h1>لأنك تستاهلي حاجة مختلفة</h1><p>عقود وأطقم وإكسسوارات بألوان تلفت الانتباه</p><a class="btn light" href="#shop">تسوقي دلوقتي</a></div></section>' +
-      '<section class="sec" id="shop"><h2>القطع المتاحة</h2><p class="sub">' + P.length + ' قطعة' + (CFG.pricesAreTest ? ' · <span class="test">الأسعار الحالية تجريبية</span>' : '') + '</p><div class="grid">' + P.map(cardHtml).join('') + '</div></section>' +
+      '<section class="hero"><div class="hero-txt"><h1>لأنك تستاهلي حاجة مختلفة</h1><p>عقود وأطقم وإكسسوارات بألوان تلفت الانتباه</p><a class="btn" href="#shop">تسوقي دلوقتي</a></div><figure class="hero-img"><img src="p4.jpg" alt="طقم العسلي والذهبي" fetchpriority="high"></figure></section>' +
+      '<section class="sec" id="shop"><div class="sec-head"><h2>القطع المتاحة</h2><p class="sub">' + P.length + ' قطعة' + (CFG.pricesAreTest ? ' · <span class="test">الأسعار الحالية تجريبية</span>' : '') + '</p></div><div class="grid grid-mosaic">' + P.map(cardHtml).join('') + '</div></section>' +
       '<section class="strip"><p>كل قطعة بتتعمل بحب وبألوان مميزة. الكميات محدودة، فاطلبي قطعتك قبل ما تخلص.</p></section>';
     window.scrollTo(0, 0);
   }
