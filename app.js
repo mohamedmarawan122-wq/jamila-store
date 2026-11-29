@@ -90,7 +90,7 @@
     if (!L.length) return 'أهلاً جميلة، عايزة أطلب من الإكسسوارات';
     return ['أهلاً جميلة، عايزة أطلب:', ''].concat(L.map(function (l, i) { return (i + 1) + ') ' + l.p.name + '\nالكمية: ' + l.q + ' × ' + l.p.price + ' = ' + l.q * l.p.price + ' ' + CUR + '\n' + igLink(l.p); }), ['', 'الإجمالي: ' + total() + ' ' + CUR]).join('\n');
   }
-  function waLink(t) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(t); }
+  function waLink(t) { if (CFG.pricesAreTest) return '#'; return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(t); }
 
   function renderDrawer() {
     var L = lines();
@@ -119,7 +119,7 @@
         '<input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;height:0;opacity:0" aria-hidden="true">' +
         '<div class="err" id="eg" style="margin-top:8px"></div>' +
         '<button type="submit" class="btn wide" id="sub" style="margin-top:8px"' + (canSubmit ? '' : ' disabled') + '>' + (canSubmit ? 'تأكيد الطلب (دفع عند الاستلام)' : 'الطلب من الموقع غير متاح حالياً') + '</button></form>' +
-        '<a class="btn wa wide" id="wa" href="' + waLink(waText()) + '" target="_blank" rel="noopener" style="margin-top:10px">' + (CFG.pricesAreTest ? 'اسألي عبر واتساب (نسخة تجريبية)' : 'اطلبي عبر واتساب') + '</a><button type="button" class="rm" id="bk" style="display:block;margin:6px auto 0">← رجوع للسلة</button>';
+        '<a class="btn wa wide" id="wa" href="' + waLink(waText()) + '" ' + (CFG.pricesAreTest ? 'onclick="return false" aria-disabled="true" style="margin-top:10px;opacity:.5;cursor:not-allowed"' : 'target="_blank" rel="noopener" style="margin-top:10px"') + '>' + (CFG.pricesAreTest ? 'واتساب غير مفعّل (نسخة تجريبية)' : 'اطلبي عبر واتساب') + '</a><button type="button" class="rm" id="bk" style="display:block;margin:6px auto 0">← رجوع للسلة</button>';
       dfoot.innerHTML = '';
       $('#bk').onclick = function () { step = 'cart'; renderDrawer(); };
       $('#of').onsubmit = submitOrder;
