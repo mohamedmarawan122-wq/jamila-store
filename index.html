@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جميلة | إكسسوارات وحلي</title>
+<meta name="description" content="عقود وأطقم وإكسسوارات بألوان وتفاصيل تلفت الانتباه. قطع مصنوعة بحب.">
+<meta property="og:title" content="جميلة | إكسسوارات وحلي">
+<meta property="og:description" content="عقود وأطقم وإكسسوارات بألوان وتفاصيل تلفت الانتباه.">
+<meta property="og:image" content="p2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announce" id="announce"></div>
+<header class="hdr">
+  <a class="logo" href="#/" aria-label="جميلة">جميلة</a>
+  <button class="cartbtn" id="openCart" type="button" aria-label="السلة">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 016 0"/></svg>
+    <span class="badge" id="cartCount">0</span>
+  </button>
+</header>
+<main id="view"></main>
+<footer class="ftr">
+  <div class="logo-f">جميلة</div>
+  <p>إكسسوارات وحلي، قطع مصنوعة بحب</p>
+  <p><a href="https://www.instagram.com/jamila_4_accessories" target="_blank" rel="noopener">إنستغرام <bdi dir="ltr">@jamila_4_accessories</bdi></a></p>
+</footer>
+<button class="totop" id="toTop" type="button" aria-label="لأعلى" hidden>↑</button>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="السلة" aria-hidden="true">
+  <div class="dhead"><h2 id="dtitle">سلتك</h2><button type="button" class="x" id="closeCart" aria-label="إغلاق">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
