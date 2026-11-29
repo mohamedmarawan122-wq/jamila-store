@@ -36,7 +36,7 @@
   function tagsHtml(p) {
     var h = '';
     if (p.tags.indexOf('new') > -1) h += '<span class="tag">جديد</span>';
-    if (!CFG.pricesAreTest && p.tags.indexOf('limited') > -1) h += '<span class="tag lim">' + (p.max === 1 ? 'قطعة واحدة' : 'كمية محدودة') + '</span>';
+    if (p.tags.indexOf('limited') > -1) h += '<span class="tag lim">' + (p.max === 1 ? 'قطعة واحدة' : 'كمية محدودة') + '</span>';
     return h ? '<div class="tags">' + h + '</div>' : '';
   }
   function cardHtml(p) {
@@ -53,7 +53,7 @@
     view.innerHTML =
       '<section class="hero" style="background-image:url(p3.jpg)"><div class="hero-in"><h1>لأنك تستاهلي حاجة مختلفة</h1><p>عقود وأطقم وإكسسوارات بألوان تلفت الانتباه</p><a class="btn light" href="#shop">تسوقي دلوقتي</a></div></section>' +
       '<section class="sec" id="shop"><h2>القطع المتاحة</h2><p class="sub">' + P.length + ' قطعة' + (CFG.pricesAreTest ? ' · <span class="test">الأسعار الحالية تجريبية</span>' : '') + '</p><div class="grid">' + P.map(cardHtml).join('') + '</div></section>' +
-      '<section class="strip"><p>' + (CFG.pricesAreTest ? 'نسخة تجريبية: الأسعار والتوفر مش نهائيين ولسه بيتأكدوا.' : 'كل قطعة بتتعمل بحب وبألوان مميزة. الكميات محدودة، فاطلبي قطعتك قبل ما تخلص.') + '</p></section>';
+      '<section class="strip"><p>كل قطعة بتتعمل بحب وبألوان مميزة. الكميات محدودة، فاطلبي قطعتك قبل ما تخلص.</p></section>';
     window.scrollTo(0, 0);
   }
   function detail(id) {
@@ -63,8 +63,8 @@
     view.innerHTML = '<div class="pd"><a class="back" href="#/">→ رجوع للمتجر</a><div class="pdgrid">' +
       '<div><div class="gal"><img src="' + p.img + '" alt="' + esc(p.name) + '"></div><div class="thumbs"><img src="' + p.img + '" alt=""></div></div>' +
       '<div class="pinfo"><h1>' + esc(p.name) + '</h1><p class="price">' + money(p.price) + '</p>' + (CFG.pricesAreTest ? '<p class="note test" style="text-align:start">سعر تجريبي</p>' : '') +
-      '<span class="avail">' + (CFG.pricesAreTest ? 'التوفر لسه بيتأكد' : p.max === 1 ? 'متاح قطعة واحدة فقط' : p.tags.indexOf('limited') > -1 ? 'كمية محدودة' : 'اسألي عن التوفر') + '</span>' +
-      '<p class="lead">' + esc(p.note) + '</p>' + (p.details.length ? '<ul>' + p.details.filter(function (d) { return !CFG.pricesAreTest || !/متوفر|متاح|محدود/.test(d); }).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
+      '<span class="avail">' + (p.max === 1 ? 'متاح قطعة واحدة فقط' : p.tags.indexOf('limited') > -1 ? 'كمية محدودة' : 'اسألي عن التوفر') + '</span>' +
+      '<p class="lead">' + esc(p.note) + '</p>' + (p.details.length ? '<ul>' + p.details.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
       '<p><a href="' + igLink(p) + '" target="_blank" rel="noopener" style="color:var(--deep)">شوفي القطعة على إنستغرام</a></p></div></div>' +
       '<h2 style="font-family:var(--disp);color:var(--deep);margin:26px 0 10px">قطع تانية تعجبك</h2><div class="grid">' + P.filter(function (x) { return x.id !== p.id; }).slice(0, 4).map(cardHtml).join('') + '</div></div>' +
       '<div class="buybar"><div class="qty"><button type="button" class="qb" id="dm" aria-label="تقليل">−</button><span class="qn" id="dq">1</span><button type="button" class="qb" id="dp" aria-label="زيادة">+</button></div><button type="button" class="btn" id="dadd">أضيفي للسلة</button></div>';
@@ -90,7 +90,7 @@
     if (!L.length) return 'أهلاً جميلة، عايزة أطلب من الإكسسوارات';
     return ['أهلاً جميلة، عايزة أطلب:', ''].concat(L.map(function (l, i) { return (i + 1) + ') ' + l.p.name + '\nالكمية: ' + l.q + ' × ' + l.p.price + ' = ' + l.q * l.p.price + ' ' + CUR + '\n' + igLink(l.p); }), ['', 'الإجمالي: ' + total() + ' ' + CUR]).join('\n');
   }
-  function waLink(t) { if (CFG.pricesAreTest) return '#'; return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(t); }
+  function waLink(t) { return 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(t); }
 
   function renderDrawer() {
     var L = lines();
@@ -111,7 +111,7 @@
       dtitle.textContent = 'تأكيد الطلب';
       var f = CFG.form, canSubmit = !!f.action;
       dbody.innerHTML = '<div class="sumbox">' + L.map(function (l) { return '<div class="sline"><img src="' + l.p.img + '" alt=""><div>' + esc(l.p.name) + '<small>الكمية <bdi>' + l.q + '</bdi> × <bdi>' + l.p.price + '</bdi> ' + CUR + '</small></div><strong>' + money(l.q * l.p.price) + '</strong></div>'; }).join('') + '</div>' +
-        '<div class="tot" style="margin-top:10px"><span>الإجمالي</span><span>' + money(total()) + '</span></div><div class="cod">' + (CFG.pricesAreTest ? 'نسخة تجريبية: الأسعار والتوفر مش مؤكدين. ' : '') + 'الدفع عند الاستلام. الشحن والتوصيل بنأكدهم معاكي في المكالمة.</div>' +
+        '<div class="tot" style="margin-top:10px"><span>الإجمالي</span><span>' + money(total()) + '</span></div><div class="cod">الدفع عند الاستلام. الشحن والتوصيل بنأكدهم معاكي في المكالمة.</div>' +
         '<form class="form" id="of" novalidate autocomplete="on"><label for="fn">الاسم</label><input id="fn" name="name" autocomplete="name" required><div class="err" id="en"></div>' +
         '<label for="fp">رقم الموبايل</label><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" style="text-align:right" required><div class="err" id="ep"></div>' +
         '<label for="fa">العنوان بالتفصيل</label><textarea id="fa" name="address" rows="3" autocomplete="street-address" required></textarea><div class="err" id="ea"></div>' +
@@ -119,7 +119,7 @@
         '<input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;height:0;opacity:0" aria-hidden="true">' +
         '<div class="err" id="eg" style="margin-top:8px"></div>' +
         '<button type="submit" class="btn wide" id="sub" style="margin-top:8px"' + (canSubmit ? '' : ' disabled') + '>' + (canSubmit ? 'تأكيد الطلب (دفع عند الاستلام)' : 'الطلب من الموقع غير متاح حالياً') + '</button></form>' +
-        '<a class="btn wa wide" id="wa" href="' + waLink(waText()) + '" ' + (CFG.pricesAreTest ? 'onclick="return false" aria-disabled="true" style="margin-top:10px;opacity:.5;cursor:not-allowed"' : 'target="_blank" rel="noopener" style="margin-top:10px"') + '>' + (CFG.pricesAreTest ? 'واتساب غير مفعّل (نسخة تجريبية)' : 'اطلبي عبر واتساب') + '</a><button type="button" class="rm" id="bk" style="display:block;margin:6px auto 0">← رجوع للسلة</button>';
+        '<a class="btn wa wide" id="wa" href="' + waLink(waText()) + '" target="_blank" rel="noopener" style="margin-top:10px">اطلبي عبر واتساب</a><button type="button" class="rm" id="bk" style="display:block;margin:6px auto 0">← رجوع للسلة</button>';
       dfoot.innerHTML = '';
       $('#bk').onclick = function () { step = 'cart'; renderDrawer(); };
       $('#of').onsubmit = submitOrder;
@@ -149,6 +149,7 @@
     var body = new URLSearchParams();
     body.append(f.entries.orderId, id); body.append(f.entries.name, name); body.append(f.entries.phone, phone); body.append(f.entries.address, addr);
     body.append(f.entries.notes, notes || '-'); body.append(f.entries.items, items); body.append(f.entries.total, total() + ' ' + CUR);
+    try { OrderTrack.log({ item: lines().map(function (l) { return l.p.name + ' x' + l.q; }).join(', '), total: total(), test: CFG.pricesAreTest }); } catch (x) {}
     var btn = $('#sub'); btn.disabled = true; btn.textContent = 'جاري إرسال الطلب...'; setErr('eg', '');
     fetch(f.action, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
       lastOrder = { id: id, phone: phone }; cart = {}; sync(); refreshCards(); step = 'done'; renderDrawer();
@@ -159,7 +160,7 @@
   }
 
   // ---------- wire ----------
-  $('#announce').textContent = (CFG.pricesAreTest ? 'نسخة تجريبية · ' : '') + CFG.announcement;
+  $('#announce').textContent = CFG.announcement;
   $('#openCart').onclick = function () { openDrawer('cart'); };
   $('#closeCart').onclick = closeDrawer; scrim.onclick = closeDrawer;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
